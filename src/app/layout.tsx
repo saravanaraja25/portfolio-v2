@@ -24,7 +24,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${space_grotesk.className} min-h-screen flex flex-col mx-auto max-w-3xl px-4 sm:px-6 xl:px-0`}>
         <Providers>
-          {/* <Navbar /> */}
+          <Navbar />
           {children}
           <Footer />
         </Providers>
