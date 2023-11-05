@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
 export const Navbar = () => {
+  const route = usePathname();
   const NavLinks = [
     {
       name: "about",
@@ -30,7 +31,7 @@ export const Navbar = () => {
                 href={link.path}
                 key={index}
                 className={`text-md mx-3 py-2 text-foreground hover:text-primary ${
-                  usePathname() === link.path &&
+                  route === link.path &&
                   "underline-offset-4 font-semibold underline decoration-wavy decoration-thickness-4"
                 }`}
               >
