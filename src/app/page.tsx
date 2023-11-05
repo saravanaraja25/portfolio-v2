@@ -33,10 +33,10 @@ export default function Home() {
       <div className="short-note my-2 py-8 border-foreground-500 border-primary">
         <p className="lowercase text-lg text-justify">
           A tech enthusiast on a journey from being a backbencher in school to
-          becoming a software developer, I've completed my <b>M.Sc. in Software Systems</b> at
+          becoming a software developer, I&apos;ve completed my <b>M.Sc. in Software Systems</b> at
           <b> Kongu Engineering College</b>. I caught the computer bug early,
           transitioning from WordPress sites to full-stack wizardry with AWS,
-          JavaScript, and more. When I'm not coding, I'm a web-surfing,
+          JavaScript, and more. When I&apos;m not coding, I&apos;m a web-surfing,
           music-loving, aspiring music producer. 🚀💻🎧
         </p>
         <div className="social-links mt-3 my-3 flex gap-3 items-center">
