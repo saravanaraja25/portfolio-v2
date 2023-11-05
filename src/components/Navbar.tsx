@@ -32,7 +32,7 @@ export const Navbar = () => {
                 key={index}
                 className={`text-md mx-3 py-2 text-foreground hover:text-primary ${
                   route === link.path &&
-                  "underline-offset-4 font-semibold underline decoration-wavy decoration-thickness-4"
+                  "underline-offset-4 font-semibold underline decoration-wavy decoration-thickness-4 after:hidden"
                 }`}
               >
                 {link.name}
