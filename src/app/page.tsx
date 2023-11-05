@@ -40,7 +40,7 @@ export default function Home() {
           <p>
             here are a few technologies i&apos;ve been working with recently:
           </p>
-          <div className="grid grid-cols-2 max-w-xl gap-2">
+          <div className="grid grid-cols-2 max-w-xl gap-2 text-left">
             <ul className="list-disc my-2 list-inside">
               <li>javascript</li>
               <li>typescript</li>
@@ -51,7 +51,7 @@ export default function Home() {
             </ul>
             <ul className="list-disc my-2 list-inside">
               <li>open ai</li>
-              <li>amazon web services</li>
+              <li>aws</li>
               <li>mysql</li>
               <li>tailwind css</li>
               <li>bootstrap</li>
