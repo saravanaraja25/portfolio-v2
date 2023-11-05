@@ -25,7 +25,7 @@ export const Navbar = () => {
     <div className="h-[72px] border-b border-foreground-500 border-primary">
       <header className="flex justify-between items-center py-4 mx-auto">
         <div className="flex items-center justify-center gap-[8px]">
-          {NavLinks.map((link, index) => {
+          {NavLinks.length && NavLinks?.map((link, index) => {
             return (
               <Link
                 href={link.path}
