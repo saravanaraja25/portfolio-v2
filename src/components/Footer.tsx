@@ -6,7 +6,7 @@ const Footer = () => {
     <div className="h-[60px] border-t border-foreground-500 border-primary flex items-center justify-center mt-auto">
       <div className="text">
         <p className="text-foreground text-md">
-          designed with 💙 by saravana raja
+          Designed with 💙 by Saravana Raja
         </p>
       </div>
       {/* <div className="social-links flex justify-between gap-4">

@@ -9,15 +9,15 @@ export const Navbar = () => {
   const route = usePathname();
   const NavLinks = [
     {
-      name: "about",
+      name: "About",
       path: "/",
     },
     {
-      name: "projects",
+      name: "Projects",
       path: "/projects",
     },
     {
-      name: "work",
+      name: "Work",
       path: "/work",
     },
   ];

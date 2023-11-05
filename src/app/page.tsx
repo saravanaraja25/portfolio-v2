@@ -12,22 +12,22 @@ export default function Home() {
         className="grayscale rounded-full mt-5"
       />
       <p className="name text-4xl mt-8 font-bold">
-        hey! this is <span className="text-primary">saravana raja</span>
+        Hey! This is <span className="text-primary">Saravana Raja</span>
       </p>
       <div className="text-2xl flex mt-5 gap-2 font-semibold">
         <p>
-          software engineer @{" "}
+          Software Engineer @{" "}
           <a
             href="https://presidio.com"
             target="_blank"
             className="text-primary"
           >
-            presidio
+            Presidio
           </a>
         </p>
       </div>
       <div className="short-note py-4 border-foreground-500 border-primary">
-        <p className="lowercase text-lg text-justify">
+        <p className="text-lg text-justify">
           A tech enthusiast on a journey from being a backbencher in school to
           becoming a software developer, I&apos;ve completed my{" "}
           <b>M.Sc. in Software Systems</b> at
@@ -36,26 +36,26 @@ export default function Home() {
           JavaScript, and more. When I&apos;m not coding, I&apos;m a
           web-surfing, music-loving, aspiring music producer. 🚀💻🎧
         </p>
-        <div className="lowercase my-5 text-lg text-justify">
+        <div className="my-5 text-lg text-justify">
           <p>
-            here are a few technologies i&apos;ve been working with recently:
+            Here are a few technologies i&apos;ve been working with recently:
           </p>
           <div className="grid grid-cols-2 max-w-xl gap-2 text-left">
             <ul className="list-disc my-2 list-inside">
-              <li>javascript</li>
-              <li>typescript</li>
-              <li>react</li>
-              <li>next.js</li>
-              <li>node.js</li>
-              <li>angular</li>
+              <li>Javascript</li>
+              <li>Typescript</li>
+              <li>React</li>
+              <li>Next.js</li>
+              <li>Node.js</li>
+              <li>Angular</li>
             </ul>
             <ul className="list-disc my-2 list-inside">
-              <li>open ai</li>
-              <li>aws</li>
-              <li>mysql</li>
-              <li>tailwind css</li>
-              <li>bootstrap</li>
-              <li>scss/sass</li>
+              <li>Open AI</li>
+              <li>AWS</li>
+              <li>MySQL</li>
+              <li>Tailwind CSS</li>
+              <li>Bootstrap</li>
+              <li>SCSS/SASS</li>
             </ul>
           </div>
         </div>
