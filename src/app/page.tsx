@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="about pt-16">
+    <div className="about pt-5">
       <Image
         src="/saravanaraja.jpeg"
         alt="Picture of the author"
