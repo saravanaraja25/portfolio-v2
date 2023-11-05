@@ -3,7 +3,7 @@ import Link from "next/link";
 function ComingSoonPage() {
   return (
     <div className="container">
-      <div className="h-[calc(100vh-80px)] flex items-center justify-center">
+      <div className="h-[calc(100vh-132px)] flex items-center justify-center">
         <div className="bg-white p-8 rounded-lg border dark:bg-gray-900 shadow-lg text-center">
           <h1 className="text-4xl font-semibold text-primary">coming soon</h1>
           <p className="text-lg text-gray-700 dark:text-gray-300">
