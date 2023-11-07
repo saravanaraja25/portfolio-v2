@@ -6,10 +6,6 @@ export const socialLinks = [
     link: "https://www.linkedin.com/in/saravanaraja25/",
   },
   {
-    name: <Instagram />,
-    link: "https://instagram.com/saravanarajapp/",
-  },
-  {
     name: <Github />,
     link: "https://github.com/saravanaraja25",
   },
