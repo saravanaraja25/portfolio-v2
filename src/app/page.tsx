@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { skills } from "@/lib/constants";
 import Image from "next/image";
 
@@ -40,32 +41,42 @@ export default function Home() {
           JavaScript, and more. When I&apos;m not coding, I&apos;m a
           web-surfing, music-loving, aspiring music producer. 🚀💻🎧
         </p>
-        <div className="py-5 text-lg ">
-          {/* skills */}
-          <p className="text-2xl pb-2 font-semibold">
-            Skills <span className="text-primary">🛠</span>
-          </p>
-          {
-            Object.keys(skills).map((key, index) => {
-              return (
-                <div key={index}>
-                  <p className="text-lg font-semibold py-2 p-0 m-0">{skills[key].name}: </p>
-                  <ul className="list-disc list-inside">
-                    {
-                      skills[key].skills.map((skill: any, index: number) => {
-                        return (
-                          <Badge key={index} variant={"secondary"} className="inline-block mr-2 text-sm cursor-pointer mb-2">
-                            {skill}
-                          </Badge>
-                        )
-                      })
-                    }
-                  </ul>
-                </div>
-              )
-            })
-          }
-        </div>
+        <p className="text-lg text-justify pt-4">
+          <a
+            href="https://drive.google.com/file/d/1olJY6U5ZRE4FmQmp0vR-FDaEZnZLCaws/view?usp=sharing"
+            target="_blank"
+          >
+            <Button className="text-white">View resume</Button>
+          </a>
+        </p>
+      </div>
+      <div className="pb-5 text-lg ">
+        {/* skills */}
+        <p className="text-2xl pb-2 font-semibold">
+          Skills <span className="text-primary">🛠</span>
+        </p>
+        {Object.keys(skills).map((key, index) => {
+          return (
+            <div key={index}>
+              <p className="text-lg font-semibold py-2 p-0 m-0">
+                {skills[key].name}:{" "}
+              </p>
+              <ul className="list-disc list-inside">
+                {skills[key].skills.map((skill: any, index: number) => {
+                  return (
+                    <Badge
+                      key={index}
+                      variant={"secondary"}
+                      className="inline-block mr-2 text-sm cursor-pointer mb-2"
+                    >
+                      {skill}
+                    </Badge>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
