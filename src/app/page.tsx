@@ -1,4 +1,5 @@
-import { socialLinks } from "@/lib/constants";
+import { Badge } from "@/components/ui/badge";
+import { skills } from "@/lib/constants";
 import Image from "next/image";
 
 export default function Home() {
@@ -26,7 +27,10 @@ export default function Home() {
           </a>
         </p>
       </div>
-      <div className="short-note py-4 border-foreground-500 border-primary">
+      <div className="short-note py-5 border-foreground-500 border-primary">
+        <p className="text-2xl pb-2 font-semibold">
+          About me <span className="text-primary">👨‍💻</span>
+        </p>
         <p className="text-lg text-justify">
           A tech enthusiast on a journey from being a backbencher in school to
           becoming a software developer, I&apos;ve completed my{" "}
@@ -36,43 +40,31 @@ export default function Home() {
           JavaScript, and more. When I&apos;m not coding, I&apos;m a
           web-surfing, music-loving, aspiring music producer. 🚀💻🎧
         </p>
-        <div className="my-5 text-lg text-justify">
-          <p>
-            Here are a few technologies i&apos;ve been working with recently:
+        <div className="py-5 text-lg ">
+          {/* skills */}
+          <p className="text-2xl pb-2 font-semibold">
+            Skills <span className="text-primary">🛠</span>
           </p>
-          <div className="grid grid-cols-2 max-w-xl gap-2 text-left">
-            <ul className="list-disc my-2 list-inside">
-              <li>Javascript</li>
-              <li>Typescript</li>
-              <li>React</li>
-              <li>Next.js</li>
-              <li>Node.js</li>
-              <li>Angular</li>
-            </ul>
-            <ul className="list-disc my-2 list-inside">
-              <li>Open AI</li>
-              <li>AWS</li>
-              <li>MySQL</li>
-              <li>Tailwind CSS</li>
-              <li>Bootstrap</li>
-              <li>SCSS/SASS</li>
-            </ul>
-          </div>
-        </div>
-        <div className="social-links my-4 flex gap-3 items-center">
-          <p className="text-lg font-bold p-0 m-0">Social Links: </p>
-          {socialLinks.map((link, index) => {
-            return (
-              <a
-                href={link.link}
-                key={index}
-                target="_blank"
-                className="text-foreground text-lg hover:text-primary"
-              >
-                {link.name}
-              </a>
-            );
-          })}
+          {
+            Object.keys(skills).map((key, index) => {
+              return (
+                <div key={index}>
+                  <p className="text-lg font-semibold py-2 p-0 m-0">{skills[key].name}: </p>
+                  <ul className="list-disc list-inside">
+                    {
+                      skills[key].skills.map((skill: any, index: number) => {
+                        return (
+                          <Badge key={index} variant={"secondary"} className="inline-block mr-2 text-sm cursor-pointer mb-2">
+                            {skill}
+                          </Badge>
+                        )
+                      })
+                    }
+                  </ul>
+                </div>
+              )
+            })
+          }
         </div>
       </div>
     </div>

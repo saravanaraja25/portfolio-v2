@@ -12,14 +12,14 @@ export const Navbar = () => {
       name: "About",
       path: "/",
     },
-    {
-      name: "Projects",
-      path: "/projects",
-    },
-    {
-      name: "Work",
-      path: "/work",
-    },
+    // {
+    //   name: "Projects",
+    //   path: "/projects",
+    // },
+    // {
+    //   name: "Work",
+    //   path: "/work",
+    // },
   ];
   return (
     <div className="h-[72px] border-b border-foreground-500 border-primary">
