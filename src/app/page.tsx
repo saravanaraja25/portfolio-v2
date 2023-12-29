@@ -41,14 +41,14 @@ export default function Home() {
           JavaScript, and more. When I&apos;m not coding, I&apos;m a
           web-surfing, music-loving, aspiring music producer. 🚀💻🎧
         </p>
-        <p className="text-lg text-justify pt-4">
+{/*         <p className="text-lg text-justify pt-4">
           <a
             href="https://drive.google.com/file/d/1wMIeHn1Y5_KJN6l5NzB4bG0w9eXfm_mb/view?usp=sharing"
             target="_blank"
           >
             <Button className="text-white">View Resume</Button>
           </a>
-        </p>
+        </p> */}
       </div>
       <div className="pb-5 text-lg ">
         {/* skills */}
