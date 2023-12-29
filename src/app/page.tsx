@@ -43,10 +43,10 @@ export default function Home() {
         </p>
         <p className="text-lg text-justify pt-4">
           <a
-            href="https://drive.google.com/file/d/1olJY6U5ZRE4FmQmp0vR-FDaEZnZLCaws/view?usp=sharing"
+            href="https://drive.google.com/file/d/1i3lqWkZjJwNpx2UeNXglnR25pyRqu4nW/view?usp=sharing"
             target="_blank"
           >
-            <Button className="text-white">View resume</Button>
+            <Button className="text-white">View Resume</Button>
           </a>
         </p>
       </div>
