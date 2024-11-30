@@ -31,14 +31,14 @@ export default function Home() {
           About me <span className="text-primary">👨‍💻</span>
         </p>
         <p className="text-md text-justify">
-          Hi! I'm a software developer with an M.Sc. in Software Systems from
-          Kongu Engineering College. I started my tech journey from the back of
-          the classroom, where I first discovered my love for computers. What
-          began with building WordPress websites has grown into working with
-          JavaScript, AWS, and full-stack development. When I'm not coding, I
-          explore music production and spend time discovering new things on the
-          web. I believe in keeping things simple and learning something new
-          every day. 🚀💻🎧
+          Hi! I&apos;m a software developer with an M.Sc. in Software Systems
+          from Kongu Engineering College. I started my tech journey from the
+          back of the classroom, where I first discovered my love for computers.
+          What began with building WordPress websites has grown into working
+          with JavaScript, AWS, and full-stack development. When I&apos;m not
+          coding, I explore music production and spend time discovering new
+          things on the web. I believe in keeping things simple and learning
+          something new every day. 🚀💻🎧
         </p>
       </div>
       <Skillset />
