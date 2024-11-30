@@ -15,6 +15,7 @@ export const NavItems: NavItem[] = [
   },
   {
     name: "Blog",
-    path: "/blog",
+    path: "https://saravanarajapp.hashnode.dev/",
+    newTab: true,
   },
 ];

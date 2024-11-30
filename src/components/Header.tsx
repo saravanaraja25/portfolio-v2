@@ -41,6 +41,7 @@ export const Header = () => {
                   <Link
                     href={link.path}
                     key={index}
+                    target={link.newTab ? "_blank" : "_self"}
                     className={`text-md mx-3 py-2 text-foreground hover:text-primary ${
                       route === link.path &&
                       "underline-offset-4 font-semibold underline decoration-wavy decoration-thickness-4 after:hidden"
