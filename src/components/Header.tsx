@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { NavItems } from "@/constants/nav-items";
-import { Code2, Menu, X } from "lucide-react";
+import { Code2, Menu, X, ExternalLink } from "lucide-react";
 
 export const Header = () => {
   const route = usePathname();
@@ -48,6 +48,9 @@ export const Header = () => {
                     }`}
                   >
                     {link.name}
+                    {link.newTab && (
+                      <ExternalLink size={16} className="inline ml-2" />
+                    )}
                   </Link>
                 ))}
               </div>
@@ -72,6 +75,9 @@ export const Header = () => {
                   }`}
                 >
                   {link.name}
+                  {link.newTab && (
+                    <ExternalLink size={16} className="inline ml-2" />
+                  )}
                 </Link>
               ))}
             </nav>

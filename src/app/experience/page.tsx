@@ -24,7 +24,7 @@ const Experience = () => {
             value={experience.id}
             className="border-b pb-2 border-accent"
           >
-            <AccordionTrigger className="hover:no-underline hover:bg-muted-foreground/50 transition-colors py-6 px-3 rounded-lg">
+            <AccordionTrigger className="hover:no-underline active:bg-muted-foreground/50 transition-colors py-6 px-3 rounded-lg">
               <div className="flex items-center space-x-4 text-left">
                 <div>
                   <h3 className="font-semibold text-xl">
