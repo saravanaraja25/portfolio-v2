@@ -3,6 +3,7 @@ import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Providers from "@/providers/Providers";
 import Header from "@/components/Header";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Footer } from "@/components/Footer";
 
 const space_grotesk = Space_Grotesk({
@@ -34,6 +35,7 @@ export default function RootLayout({
           </div>
         </Providers>
       </body>
+      <GoogleAnalytics gaId="G-LPGE07NR9Y" />
     </html>
   );
 }
