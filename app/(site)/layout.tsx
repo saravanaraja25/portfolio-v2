@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { GoogleAnalytics } from '@next/third-parties/google';
 import Link from 'next/link';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/jetbrains-mono/400.css';
@@ -91,6 +92,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           <SocialIcons links={site.socials} small />
         </footer>
       </body>
+      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </html>
   );
 }
