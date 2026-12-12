@@ -3,8 +3,8 @@ greeting: Hey! This is
 role: Senior Engineer @ Presidio
 location: Coimbatore
 heroLede: >-
-  I build web apps, mobile apps and AI agents for a living, and open-source
-  tools on the side.
+  I build web apps, mobile apps and AI agents for living, and open-source tools
+  on the side.
 heroStickers: []
 ticker:
   - React
