@@ -9,7 +9,6 @@ order: 1
 featured: true
 labels:
   - Open source
-  - Apache-2.0
   - Python
 color: pink
 repo: https://github.com/saravanaraja25/voizy
@@ -32,26 +31,28 @@ features:
   - Redacted transcripts and per-turn latency for every call
 facts:
   - value: ~820 ms
-    label: median to first audio, aiming for 800
+    label: median to first audio
   - value: Self-host
     label: with Docker Compose, multi-tenant by design
   - value: Your keys
     label: stored encrypted and write-only
 screenshots:
-  - image: /images/projects/voizy-editor-test-call.webp
-    tab: Build and test
+  - tab: Build and test
     caption: >-
-      Edit the prompt, models and tools, then talk to the agent from the
-      browser and watch the response time of every turn.
-  - image: /images/projects/voizy-call-detail.webp
-    tab: Call record
-    caption: Every call keeps per-turn latency, the tools that ran, and a redacted transcript.
-  - image: /images/projects/voizy-campaign.webp
-    tab: Campaigns
-    caption: Who was reached, who did not answer, who hit voicemail and who asked not to be called.
-  - image: /images/projects/voizy-knowledge.webp
-    tab: Knowledge
-    caption: Documents the agent answers from, with a search to check what it will find.
+      Edit the prompt, models and tools, then talk to the agent from the browser
+      and watch the response time of every turn.
+  - tab: Call record
+    caption: >-
+      Every call keeps per-turn latency, the tools that ran, and a redacted
+      transcript.
+  - tab: Campaigns
+    caption: >-
+      Who was reached, who did not answer, who hit voicemail and who asked not
+      to be called.
+  - tab: Knowledge
+    caption: >-
+      Documents the agent answers from, with a search to check what it will
+      find.
 demo: voizy-architecture
 ---
 ## Why I built it
@@ -65,6 +66,5 @@ It works end to end on free LiveKit Cloud and Twilio trial accounts: building ag
 Still on the list:
 
 - Inbound calls and campaigns through real Twilio, verified end to end
-- Getting first-audio latency under 800 ms
 - Post-call summaries, analytics and call recording
 - Tamil and other languages

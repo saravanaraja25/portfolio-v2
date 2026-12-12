@@ -14,8 +14,6 @@ ticker:
   - Python
   - AWS
   - LangGraph
-  - Voice agents
-  - Open source
 socials:
   github: https://github.com/saravanaraja25
   linkedin: https://www.linkedin.com/in/saravanaraja25
@@ -24,6 +22,6 @@ socials:
 footer: Designed with 💙 by Saravana Raja
 seoTitle: Saravana Raja | Software Engineer in Coimbatore
 seoDescription: >-
-  Saravana Raja is a senior software engineer in Coimbatore, India, building
-  web apps, mobile apps and AI agents, and open-source tools like Voizy and
+  Saravana Raja is a senior software engineer in Coimbatore, India, building web
+  apps, mobile apps and AI agents, and open-source tools like Voizy and
   stemit-cli.
