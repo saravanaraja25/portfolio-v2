@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { MarkdocContent } from '@/lib/markdoc';
 import { formatDate, getPost, getPosts, readingTime } from '@/lib/content';
 import { JsonLd, PERSON_ID, abs } from '@/lib/seo';
+import Comments from '@/components/Comments';
 
 export async function generateStaticParams() {
   return (await getPosts()).map((p) => ({ slug: p.slug }));
@@ -67,6 +68,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       </header>
       <div className="post-body prose">
         <MarkdocContent node={p.body.node} />
+      </div>
+      <div className="post-comments">
+        <Comments />
       </div>
       <footer className="post-foot">
         <div className="card">

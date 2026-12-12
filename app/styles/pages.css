@@ -291,3 +291,11 @@ figure.code pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; font-family
 @media (prefers-reduced-motion: reduce) {
   .door, .door-go, .door-shots-view img { transition: none; }
 }
+
+/* ============ comments (giscus) ============ */
+.post-comments { max-width: 50rem; margin: 0 auto; padding: 3rem var(--gutter) 0; }
+.post-comments:empty { display: none; }
+.comments { padding: clamp(1.25rem, 3vw, 1.75rem); background: var(--card); color: var(--card-ink); border: var(--bw) solid #000; border-radius: var(--r-lg); box-shadow: 8px 8px 0 var(--shadow-c); }
+.comments h2 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; }
+.comments .muted { margin-top: 0.25rem; color: #3b3f55; }
+.comments-box { margin-top: 1.25rem; min-height: 6rem; }
