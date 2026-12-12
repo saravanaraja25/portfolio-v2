@@ -1,0 +1,209 @@
+---
+title: Build your first voice agent with LiveKit
+summary: >-
+  A practical guide to a voice agent you can actually talk to: how the pieces
+  fit, about 40 lines of Python, and the settings that decide whether it feels
+  fast or awkward.
+publishedAt: 2026-12-12
+tags:
+  - livekit
+  - voice-ai
+  - python
+  - ai-agents
+draft: false
+---
+A voice agent is a program you can talk to like a person: you speak, it listens, thinks and answers out loud. This guide gets you from nothing to one running on your machine, using [LiveKit Agents](https://docs.livekit.io/agents/), the open-source framework I use to build [Voizy](/projects/voizy).
+
+You need Python, a free LiveKit Cloud account and about 20 minutes. You don't need any other API keys.
+
+## How a voice agent works
+
+Every turn of a conversation goes through the same steps:
+
+{% table %}
+* Step
+* What it does
+* In this guide
+---
+* Voice activity detection (VAD)
+* Notices when someone is speaking
+* Silero, runs locally
+---
+* Speech-to-text (STT)
+* Turns speech into text as you talk
+* Deepgram Nova 3
+---
+* Turn detection
+* Decides if you have finished, or just paused to think
+* LiveKit turn detector
+---
+* Language model (LLM)
+* Writes the reply
+* Gemini 2.5 Flash
+---
+* Text-to-speech (TTS)
+* Speaks the reply
+* Cartesia Sonic Turbo
+{% /table %}
+
+LiveKit's job is the real-time part: moving audio between the person and your agent with low delay, over the browser, a mobile app or a phone line. The Agents framework connects the five steps above, so you mostly write instructions and tools.
+
+In this guide all three models (STT, LLM, TTS) run through **LiveKit Inference**, which bills them to your LiveKit account. That is why you don't need separate Deepgram, Google or Cartesia keys to start.
+
+## 1. Get your LiveKit keys
+
+1. Sign up at [cloud.livekit.io](https://cloud.livekit.io) and create a project. The free plan is enough.
+2. Open **Settings → Keys** and create a key. Copy the secret straight away; it may not be shown again.
+3. Note the project URL. It starts with `wss://`.
+
+## 2. Set up the project
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don't have it, then:
+
+```bash
+uv init voice-agent
+cd voice-agent
+uv add "livekit-agents[silero]" python-dotenv
+```
+
+Create a file named `.env.local` with your three values:
+
+```bash
+LIVEKIT_URL=wss://your-project.livekit.cloud
+LIVEKIT_API_KEY=your-api-key
+LIVEKIT_API_SECRET=your-api-secret
+```
+
+Keep this file out of git. (`uv init` also created a `main.py`; you can delete it.)
+
+## 3. Write the agent
+
+Create `agent.py`:
+
+```python
+from dotenv import load_dotenv
+from livekit import agents
+from livekit.agents import Agent, AgentServer, AgentSession, RunContext, function_tool, inference
+from livekit.plugins import silero
+
+load_dotenv(".env.local")
+
+
+class Assistant(Agent):
+    def __init__(self) -> None:
+        super().__init__(
+            instructions=(
+                "You are a friendly voice assistant. Keep answers short: one or two sentences. "
+                "Speak in plain sentences, with no lists, emojis or markdown."
+            )
+        )
+
+    @function_tool
+    async def get_weather(self, context: RunContext, city: str) -> str:
+        """Look up the current weather for a city."""
+        return f"It's sunny and 31 degrees in {city}."
+
+
+server = AgentServer()
+
+
+@server.rtc_session()
+async def entrypoint(ctx: agents.JobContext):
+    session = AgentSession(
+        stt=inference.STT(model="deepgram/nova-3", language="en"),
+        llm=inference.LLM(model="google/gemini-2.5-flash"),
+        tts=inference.TTS(model="cartesia/sonic-turbo", voice="f786b574-daa5-4673-aa0c-cbe3e8534c02"),
+        vad=silero.VAD.load(),
+        turn_handling={"turn_detection": inference.TurnDetector()},
+    )
+    await session.start(room=ctx.room, agent=Assistant())
+    await session.generate_reply(instructions="Greet the user and ask how you can help.")
+
+
+if __name__ == "__main__":
+    agents.cli.run_app(server)
+```
+
+What each part does:
+
+- **`Assistant`** holds the agent's instructions. Telling it to answer briefly and avoid formatting matters more for voice than for chat: a model that writes bullet points will read the bullets aloud.
+- **`get_weather`** is a tool. The docstring tells the model when to use it, and the type hints tell it what to pass. Ask "what's the weather in Chennai?" and the model calls the function, then speaks the result. Swap the fake reply for a real API call.
+- **`AgentServer`** registers your code with LiveKit and starts an `entrypoint` for each conversation.
+- **`AgentSession`** wires the five steps together. To change a model, change one string. The voice ID is a Cartesia voice; you can use any voice from Cartesia's library.
+- **`generate_reply`** makes the agent speak first, so the user isn't greeted by silence.
+
+## 4. Talk to it
+
+The fastest test is console mode, which uses your computer's microphone and speakers:
+
+```bash
+uv run agent.py console
+```
+
+Wear headphones. Without them the agent hears its own voice and keeps interrupting itself.
+
+When that works, run it in development mode:
+
+```bash
+uv run agent.py dev
+```
+
+Now the agent waits for people to join a LiveKit room. To talk to it from a browser, the quickest front end is LiveKit's [React starter app](https://github.com/livekit-examples/agent-starter-react): point it at the same project and it connects to your agent.
+
+## 5. Make it feel fast
+
+A voice agent that works can still feel awkward. The difference is mostly the gap between you stopping and it starting to talk. These are measurements from Voizy, with the same three models through LiveKit Inference: seven browser test calls from India, so read them as a rough guide, not a benchmark.
+
+{% table %}
+* Stage
+* Median
+---
+* Speech-to-text delay
+* 221 ms
+---
+* Deciding you've finished speaking
+* 577 ms
+---
+* LLM first token
+* 383 ms
+---
+* TTS first audio
+* 92 ms
+---
+* **Total, end of speech to first audio**
+* **821 ms**
+{% /table %}
+
+The biggest cost isn't the model. It's waiting to be sure the person has finished. That gives you four levers:
+
+1. **Endpointing delay.** The session waits at least `min_delay` seconds of silence before treating a turn as over (0.5 s by default). Lower it to answer faster. Lower it too far and the agent cuts people off mid-thought.
+2. **Preemptive generation.** On by default: the LLM starts writing while the turn is still being confirmed. You can also start TTS early.
+3. **A fast voice model.** Sonic Turbo produced first audio in about 90 ms. Sonic 3 sounds more natural but started with 300 to 500 ms of silence in my tests.
+4. **Short replies.** A two-sentence answer finishes sooner and is easier to follow by ear.
+
+Here are the first two in code:
+
+```python
+turn_handling={
+    "turn_detection": inference.TurnDetector(),
+    "endpointing": {"min_delay": 0.4, "max_delay": 3.0},
+    "preemptive_generation": {"enabled": True, "preemptive_tts": True},
+},
+```
+
+Change one setting at a time and listen. Faster numbers are only better if the conversation still feels polite.
+
+## When it doesn't work
+
+- **Nobody answers.** Check that `LIVEKIT_URL` starts with `wss://`, and that the key and secret come from the same project.
+- **Requests fail with "429" or "credit quota exceeded".** The free plan includes a small Inference allowance and stops when it runs out. Check usage under your project's **Settings**, upgrade, or pass your own provider keys to the plugins.
+- **The agent talks over you.** Use headphones, or raise `min_delay`.
+- **It reads out symbols or lists.** Tighten the instructions: plain sentences, no formatting.
+
+## Where to go next
+
+- **Phone calls.** LiveKit's [telephony docs](https://docs.livekit.io/telephony/) connect a phone number (for example from Twilio) to the same agent. Your code doesn't change.
+- **Deploying.** Run `uv run agent.py start` on any server, or deploy to LiveKit Cloud with the `lk` CLI.
+- **A bigger example.** [Voizy](/projects/voizy) is an open-source platform built on this framework, with tools, a knowledge base, phone numbers and outbound campaigns. The [source is on GitHub](https://github.com/saravanaraja25/voizy).
+
+The framework moves fast, so if something here has changed, the [LiveKit Agents docs](https://docs.livekit.io/agents/) are the source of truth.
