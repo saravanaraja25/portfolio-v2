@@ -70,7 +70,6 @@ export default async function Home() {
           {home.work.map((w) => (
             <article key={w.title} className={`card work bg-${w.color}`}>
               <h3>{w.title}</h3>
-              <p>{w.body}</p>
               <ul className="chips">
                 {w.stack.map((s) => (
                   <li key={s}>{s}</li>

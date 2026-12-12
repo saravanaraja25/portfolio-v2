@@ -2,7 +2,6 @@ workTitle: What I work on
 workIntro: I work end to end, from the first screen to the cloud it runs on.
 work:
   - title: Web apps
-    body: From first screen to production.
     stack:
       - React
       - Next.js
@@ -10,20 +9,17 @@ work:
       - TypeScript
     color: blue
   - title: Mobile apps
-    body: iOS and Android from one codebase.
     stack:
       - React Native
       - Expo
     color: sun
   - title: AI agents
-    body: Agent workflows, from prototype to production.
     stack:
       - LangGraph
       - AWS Bedrock
       - Python
     color: pink
   - title: Cloud backends
-    body: APIs and the infrastructure behind them.
     stack:
       - Node.js
       - Python

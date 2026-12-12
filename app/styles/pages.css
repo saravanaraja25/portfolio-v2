@@ -48,7 +48,7 @@
 .bento > :nth-child(4) { grid-area: d; }
 .work {
   position: relative; display: flex; flex-direction: column; gap: 0.75rem;
-  min-height: 15rem; padding: 1.6rem;
+  min-height: 11rem; padding: 1.6rem;
 }
 .work h3 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
 .work p { max-width: 40ch; font-size: 1.05rem; }

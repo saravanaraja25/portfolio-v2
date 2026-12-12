@@ -58,7 +58,6 @@ export default config({
         work: fields.array(
           fields.object({
             title: fields.text({ label: 'Title' }),
-            body: fields.text({ label: 'Description', multiline: true }),
             stack: fields.array(fields.text({ label: 'Tech' }), { label: 'Tech', itemLabel: (p) => p.value }),
             color: fields.select({
               label: 'Card colour',
