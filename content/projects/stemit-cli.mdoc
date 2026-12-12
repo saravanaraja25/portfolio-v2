@@ -1,0 +1,46 @@
+---
+title: stemit-cli
+tagline: Split any song into stems from your terminal.
+summary: >-
+  Split a song into vocals, drums, bass and the rest, from a file or a YouTube
+  link. It also finds the BPM and key, and can mute or solo a stem to make
+  instrumentals.
+order: 2
+featured: true
+labels:
+  - Open source
+  - npm
+  - Node.js
+color: sun
+repo: https://github.com/saravanaraja25/stemit-cli
+npm: https://www.npmjs.com/package/stemit-cli
+install: npx stemit-cli split ./song.wav
+stack:
+  - Node.js
+  - Demucs
+  - yt-dlp
+  - ffmpeg
+features:
+  - Takes a local file or a YouTube URL
+  - 4 stems by default, 6 with htdemucs_6s (adds guitar and piano)
+  - Detects BPM and musical key
+  - Mute a stem to make an instrumental, or solo one
+  - Exports WAV or MP3
+  - Sets up Demucs in its own virtualenv on first run
+facts:
+  - value: 1 command
+    label: npx, no global install needed
+  - value: 6 stems
+    label: with the htdemucs_6s model
+  - value: WAV / MP3
+    label: export formats
+screenshots: []
+demo: stemit-mixer
+---
+## How it works
+
+1. Downloads the audio with yt-dlp if you pass a URL
+2. Runs Demucs with a live progress bar
+3. Analyses BPM and key
+4. Mixes stems back together if you muted or soloed one
+5. Writes everything to a folder per song

@@ -1,0 +1,70 @@
+---
+title: Voizy
+tagline: Open-source AI voice agents you can self-host.
+summary: >-
+  A self-hostable platform for AI voice agents. Create an agent from a
+  dashboard, give it tools and documents, connect a phone number, then take
+  calls or run outbound campaigns.
+order: 1
+featured: true
+labels:
+  - Open source
+  - Apache-2.0
+  - Python
+color: pink
+repo: https://github.com/saravanaraja25/voizy
+install: docker compose up
+stack:
+  - Python 3.12
+  - FastAPI
+  - LiveKit Agents
+  - Postgres
+  - React 19
+  - Tailwind 4
+  - Twilio
+  - Docker
+features:
+  - Build agents from a dashboard, no code
+  - Any HTTP API as a tool, credentials pinned to allowed hosts
+  - Knowledge base per collection
+  - Twilio numbers for inbound and outbound calls
+  - CSV campaigns with calling hours, retries and a do-not-call list
+  - Redacted transcripts and per-turn latency for every call
+facts:
+  - value: ~820 ms
+    label: median to first audio, aiming for 800
+  - value: Self-host
+    label: with Docker Compose, multi-tenant by design
+  - value: Your keys
+    label: stored encrypted and write-only
+screenshots:
+  - image: /images/projects/voizy-editor-test-call.webp
+    tab: Build and test
+    caption: >-
+      Edit the prompt, models and tools, then talk to the agent from the
+      browser and watch the response time of every turn.
+  - image: /images/projects/voizy-call-detail.webp
+    tab: Call record
+    caption: Every call keeps per-turn latency, the tools that ran, and a redacted transcript.
+  - image: /images/projects/voizy-campaign.webp
+    tab: Campaigns
+    caption: Who was reached, who did not answer, who hit voicemail and who asked not to be called.
+  - image: /images/projects/voizy-knowledge.webp
+    tab: Knowledge
+    caption: Documents the agent answers from, with a search to check what it will find.
+demo: voizy-architecture
+---
+## Why I built it
+
+Voice agent platforms are mostly paid SaaS. I wanted one a product team could run on its own servers, with its own keys, and switch providers without rewriting anything.
+
+## Where it stands
+
+It works end to end on free LiveKit Cloud and Twilio trial accounts: building agents, browser test calls, tools, knowledge, and a real outbound phone call.
+
+Still on the list:
+
+- Inbound calls and campaigns through real Twilio, verified end to end
+- Getting first-audio latency under 800 ms
+- Post-call summaries, analytics and call recording
+- Tamil and other languages
