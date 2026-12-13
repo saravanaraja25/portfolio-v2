@@ -240,6 +240,8 @@ kbd { font-family: var(--mono); }
 
 /* voizy */
 .voizy-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.75rem; align-items: start; }
+.voizy-grid--even { grid-template-columns: 1fr 1fr; }
+.voizy-grid > * { min-width: 0; }
 .browser {
   background: var(--card); color: var(--card-ink);
   border: var(--bw) solid #000; border-radius: var(--r-lg);
@@ -378,7 +380,8 @@ kbd { font-family: var(--mono); }
   margin-top: 1.75rem; padding: 0.9rem 1rem;
 }
 .install code {
-  flex: 1 1 18rem; font-family: var(--mono); font-size: 1rem; font-weight: 600;
+  flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere;
+  font-family: var(--mono); font-size: 1rem; font-weight: 600;
 }
 .install code::before { content: '$ '; color: var(--blue); }
 

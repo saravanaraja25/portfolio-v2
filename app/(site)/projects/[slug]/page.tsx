@@ -111,7 +111,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </aside>
           </div>
         ) : (
-          <div className="voizy-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+          <div className="voizy-grid voizy-grid--even">
             <aside className={`card side-card bg-${p.color}`}>
               <h3>What it does</h3>
               <ul className="checks">
