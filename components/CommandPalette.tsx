@@ -14,6 +14,8 @@ export default function CommandPalette({ commands }: { commands: Command[] }) {
   const input = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const lastFocus = useRef<Element | null>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const byKey = useRef(false);
   const router = useRouter();
 
   const items = useMemo(() => {
@@ -66,6 +68,12 @@ export default function CommandPalette({ commands }: { commands: Command[] }) {
     }
   }, [open]);
 
+  // keep the highlighted item visible when moving with the arrow keys
+  useEffect(() => {
+    if (!open || !byKey.current) return;
+    list.current?.querySelector<HTMLElement>(`#cmd-${active}`)?.scrollIntoView({ block: 'nearest' });
+  }, [active, open]);
+
   const run = (c?: Command) => {
     if (!c) return;
     close();
@@ -91,9 +99,11 @@ export default function CommandPalette({ commands }: { commands: Command[] }) {
               close();
             } else if (e.key === 'ArrowDown') {
               e.preventDefault();
+              byKey.current = true;
               if (items.length) setActive((a) => (a + 1) % items.length);
             } else if (e.key === 'ArrowUp') {
               e.preventDefault();
+              byKey.current = true;
               if (items.length) setActive((a) => (a - 1 + items.length) % items.length);
             } else if (e.key === 'Enter') {
               e.preventDefault();
@@ -112,6 +122,7 @@ export default function CommandPalette({ commands }: { commands: Command[] }) {
                 value={q}
                 onChange={(e) => {
                   setQ(e.target.value);
+                  byKey.current = true;
                   setActive(0);
                 }}
                 placeholder="Jump to a page, project or post"
@@ -124,7 +135,7 @@ export default function CommandPalette({ commands }: { commands: Command[] }) {
               />
               <kbd>esc</kbd>
             </div>
-            <ul id="palette-list" role="listbox" aria-label="Commands">
+            <ul id="palette-list" role="listbox" aria-label="Commands" ref={list}>
               {items.length ? (
                 items.map((c, i) => (
                   <li
@@ -132,7 +143,11 @@ export default function CommandPalette({ commands }: { commands: Command[] }) {
                     id={`cmd-${i}`}
                     role="option"
                     aria-selected={i === active}
-                    onPointerMove={() => i !== active && setActive(i)}
+                    onPointerMove={() => {
+                      if (i === active) return;
+                      byKey.current = false;
+                      setActive(i);
+                    }}
                     onClick={() => run(c)}
                   >
                     <span>{c.label}</span>

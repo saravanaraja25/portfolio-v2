@@ -22,6 +22,8 @@ export function personJsonLd(site: Site, skills: string[] = []) {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: site.name,
+    // Other names and handles people search for
+    alternateName: ['Saravana Raja P P', 'saravanaraja', 'saravanarajapp', 'saravanaraja25'],
     url: abs('/'),
     image: abs('/images/site/saravana-portrait.jpg'),
     description: site.seoDescription || undefined,
@@ -40,6 +42,8 @@ export function websiteJsonLd(site: Site) {
     '@id': WEBSITE_ID,
     url: abs('/'),
     name: site.name,
+    // Helps Google show "Saravana Raja" as the site name instead of the host
+    alternateName: ['Saravana Raja P P', 'saravanaraja.in'],
     inLanguage: 'en',
     publisher: { '@id': PERSON_ID },
   };

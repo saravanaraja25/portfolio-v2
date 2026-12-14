@@ -147,6 +147,16 @@ kbd { font-family: var(--mono); }
   opacity: 0; transition: opacity 0.2s ease;
 }
 .nav.is-stuck::before { opacity: 1; }
+/* reading progress: fills along the nav's bottom edge as the page scrolls */
+.nav-progress {
+  position: absolute; left: calc(50% - 50vw); bottom: 0; z-index: -1;
+  width: 100vw; height: var(--bw);
+  background: var(--sun);
+  transform: scaleX(var(--progress, 0)); transform-origin: left center;
+  opacity: 0; transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.nav.is-stuck .nav-progress { opacity: 1; }
 .logo { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.3rem; text-decoration: none; }
 .logo b { color: var(--blue); font-weight: 700; }
 [data-theme='dark'] .logo b { color: #7f9cff; }

@@ -11,7 +11,8 @@ const cfg = {
 };
 export const commentsEnabled = Boolean(cfg.repo && cfg.repoId && cfg.categoryId);
 
-const themeFor = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark_dimmed');
+// The comments card is white in both site themes, so giscus always uses its light theme.
+const THEME = 'light';
 
 export default function Comments() {
   const box = useRef<HTMLDivElement>(null);
@@ -33,22 +34,14 @@ export default function Comments() {
       'data-reactions-enabled': '1',
       'data-emit-metadata': '0',
       'data-input-position': 'top',
-      'data-theme': themeFor(),
+      'data-theme': THEME,
       'data-lang': 'en',
       'data-loading': 'lazy',
     };
     Object.entries(attrs).forEach(([k, v]) => s.setAttribute(k, v));
     el.appendChild(s);
 
-    // Follow the site's light/dark switch.
-    const sync = () => {
-      const frame = el.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
-      frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: themeFor() } } }, 'https://giscus.app');
-    };
-    const mo = new MutationObserver(sync);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     return () => {
-      mo.disconnect();
       el.innerHTML = '';
     };
   }, []);
