@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00.500 --> 00:01.213
+<v Ava>Hi, I'm Ava.
+
+00:01.213 --> 00:03.529
+<v Ava>I answer the phone for a dental clinic.
+
+00:03.529 --> 00:06.856
+<v Ava>And I was made in a dashboard, without writing any code.
+
+00:09.400 --> 00:10.843
+<v Ava>Here's how. Give me a name.
+
+00:13.500 --> 00:14.669
+<v Ava>Tell me how to behave.
+
+00:17.300 --> 00:20.430
+<v Ava>Pick my voice. Connect your booking system. And publish.
+
+00:22.900 --> 00:25.768
+<v Ava>Now give me a phone number, from your own Twilio account.
+
+00:28.600 --> 00:30.263
+<v Ava>That's it. Now I can make a call.
+
+00:36.100 --> 00:39.550
+<v Ava>Hi, this is Ava, the AI assistant at Bright Smile Dental.
+
+00:39.550 --> 00:41.124
+<v Ava>You're due for a cleaning.
+
+00:41.124 --> 00:42.153
+<v Ava>Shall I book one?
+
+00:42.603 --> 00:43.727
+<v Caller>Oh, sure. How much is it?
+
+00:44.605 --> 00:46.988
+<v Ava>A cleaning is a hundred and forty dollars.
+
+00:46.988 --> 00:49.258
+<v Ava>With insurance, it depends on your plan.
+
+00:49.708 --> 00:51.458
+<v Caller>Okay. Do you have anything on Tuesday?
+
+00:52.264 --> 00:53.041
+<v Ava>Let me check.
+
+00:53.591 --> 00:57.421
+<v Ava>I have nine thirty, eleven fifteen, two o'clock, and three forty
+
+00:57.041 --> 00:58.667
+<v Caller>Sorry, eleven fifteen is perfect.
+
+00:59.438 --> 01:02.454
+<v Ava>Eleven fifteen it is. What name should I put it under?
+
+01:02.904 --> 01:03.775
+<v Caller>Arjun Kumar.
+
+01:04.602 --> 01:06.269
+<v Ava>Thanks, Arjun. Booking that now.
+
+01:06.869 --> 01:09.833
+<v Ava>You're all set. A cleaning, Tuesday at eleven fifteen.
+
+01:10.233 --> 01:11.247
+<v Caller>Great, thank you. Bye!
+
+01:12.073 --> 01:13.445
+<v Ava>See you Tuesday. Bye!
+
+01:15.045 --> 01:18.085
+<v Ava>A phone call reaches me through Twilio and LiveKit.
+
+01:18.085 --> 01:21.005
+<v Ava>I listen, I think, I look things up, and I speak.
+
+01:23.095 --> 01:27.465
+<v Ava>Every call leaves a transcript, the tools I used, and how fast I replied.
+
+01:28.695 --> 01:29.357
+<v Ava>Got a list?
+
+01:29.357 --> 01:31.043
+<v Ava>I call it during your hours.
+
+01:31.043 --> 01:32.909
+<v Ava>I try again if nobody picks up.
+
+01:32.909 --> 01:34.895
+<v Ava>And if someone says stop, I stop.
+
+01:38.495 --> 01:41.192
+<v Ava>I'm open source, and I run on your own server.
+
+01:41.192 --> 01:42.130
+<v Ava>Come and try me.

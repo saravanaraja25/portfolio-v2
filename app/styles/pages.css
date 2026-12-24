@@ -299,3 +299,14 @@ figure.code pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; font-family
 .comments h2 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; }
 .comments .muted { margin-top: 0.25rem; color: #3b3f55; }
 .comments-box { margin-top: 1.25rem; min-height: 6rem; }
+
+/* ============ demo video ============ */
+.demo-video { margin-bottom: 1.75rem; overflow: hidden; background: var(--card); color: var(--card-ink); border: var(--bw) solid #000; border-radius: var(--r-lg); box-shadow: 8px 8px 0 var(--shadow-c); }
+.demo-video-frame { position: relative; aspect-ratio: 16 / 9; background: #ededea; }
+.demo-video video { display: block; width: 100%; height: 100%; }
+.demo-video figcaption { padding: 0.8rem 1.1rem; border-top: var(--bw) solid #000; font-size: 1rem; }
+.demo-video-play { position: absolute; inset: 0; width: 100%; padding: 0; display: grid; place-items: center; background: rgb(0 0 0 / 0.28); border: 0; cursor: pointer; font: inherit; }
+.demo-video-play span { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.3rem; font-weight: 700; font-size: 1.1rem; color: #000; background: var(--sun); border: var(--bw) solid #000; border-radius: 999px; box-shadow: 4px 4px 0 #000; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.demo-video-play:hover span { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+.demo-video-play:focus-visible { outline-offset: -6px; }
+@media (prefers-reduced-motion: reduce) { .demo-video-play span { transition: none; } }

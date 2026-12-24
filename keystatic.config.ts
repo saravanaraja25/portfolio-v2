@@ -131,6 +131,16 @@ export default config({
           fields.object({ value: fields.text({ label: 'Value' }), label: fields.text({ label: 'Label' }) }),
           { label: 'Facts', itemLabel: (p) => p.fields.value.value },
         ),
+        video: fields.object(
+          {
+            file: fields.file({ label: 'MP4 file', directory: 'public/videos/projects', publicPath: '/videos/projects/' }),
+            poster: fields.image({ label: 'Cover image', directory: 'public/images/projects', publicPath: '/images/projects/' }),
+            captions: fields.file({ label: 'Captions (.vtt)', directory: 'public/videos/projects', publicPath: '/videos/projects/' }),
+            caption: fields.text({ label: 'Text under the video', multiline: true }),
+            uploadedOn: fields.date({ label: 'Uploaded on', description: 'Used by Google for video results.' }),
+          },
+          { label: 'Demo video' },
+        ),
         screenshots: fields.array(
           fields.object({
             image: fields.image({ label: 'Image', directory: 'public/images/projects', publicPath: '/images/projects/' }),

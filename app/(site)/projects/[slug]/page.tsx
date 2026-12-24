@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import DemoVideo from '@/components/DemoVideo';
 import ScreenshotTabs from '@/components/ScreenshotTabs';
 import ArchDiagram from '@/components/ArchDiagram';
 import StemitDemo from '@/components/StemitDemo';
@@ -47,6 +48,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             programmingLanguage: p.stack.slice(0, 3),
             author: { '@id': PERSON_ID },
           },
+          ...(p.video.file
+            ? [
+                {
+                  '@type': 'VideoObject',
+                  name: `${p.title} demo`,
+                  description: p.summary,
+                  contentUrl: abs(p.video.file),
+                  thumbnailUrl: p.video.poster ? abs(p.video.poster) : undefined,
+                  uploadDate: p.video.uploadedOn ? `${p.video.uploadedOn}T00:00:00+05:30` : undefined,
+                },
+              ]
+            : []),
           {
             '@type': 'BreadcrumbList',
             itemListElement: [
@@ -93,6 +106,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </header>
 
       <section className="section" style={{ paddingTop: '3rem' }}>
+        {p.video.file ? (
+          <DemoVideo
+            title={p.title}
+            src={p.video.file}
+            poster={p.video.poster}
+            captions={p.video.captions}
+            caption={p.video.caption}
+          />
+        ) : null}
         {shots.length ? (
           <div className="voizy-grid">
             <ScreenshotTabs title={p.title} shots={shots} />
